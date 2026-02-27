@@ -1,0 +1,280 @@
+import { ThumbsUp, ThumbsDown, Share2, Download, Scissors, Bell, Eye, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+import { useParams } from 'react-router-dom';
+
+export function WatchPage() {
+  const { id } = useParams();
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [liked, setLiked] = useState(false);
+  const [disliked, setDisliked] = useState(false);
+  const [showFullDescription, setShowFullDescription] = useState(false);
+
+  const video = {
+    id: id,
+    title: 'Building Modern Web Applications with React and TypeScript',
+    thumbnail: 'https://images.unsplash.com/photo-1658124974726-d96bc44783cf?w=1200',
+    channel: 'TechGuru',
+    channelAvatar: 'https://images.unsplash.com/photo-1658124974726-d96bc44783cf?w=100',
+    subscribers: '2.5M',
+    views: '1.2M',
+    uploadDate: 'Feb 25, 2026',
+    likes: '45K',
+    description: `Learn how to build modern, scalable web applications using React and TypeScript. In this comprehensive tutorial, we'll cover:\n\n• Setting up a React + TypeScript project\n• Component architecture and best practices\n• State management with hooks\n• Type-safe API integration\n• Performance optimization techniques\n\nPerfect for developers looking to level up their frontend skills!\n\nTimestamps:\n0:00 - Introduction\n2:15 - Project Setup\n5:30 - Component Basics\n10:45 - Advanced Patterns\n15:00 - Conclusion`,
+  };
+
+  const comments = [
+    {
+      id: 1,
+      author: 'DevMaster',
+      avatar: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=100',
+      text: 'This is exactly what I needed! The TypeScript tips are gold 🔥',
+      likes: 234,
+      time: '2 days ago',
+      replies: 12,
+    },
+    {
+      id: 2,
+      author: 'CodeNewbie',
+      avatar: 'https://images.unsplash.com/photo-1721468184185-214871ec4411?w=100',
+      text: 'Great explanation! Can you do a follow-up on state management?',
+      likes: 89,
+      time: '1 day ago',
+      replies: 3,
+    },
+    {
+      id: 3,
+      author: 'WebDevPro',
+      avatar: 'https://images.unsplash.com/photo-1762341118920-0b65e8d88aa2?w=100',
+      text: 'Best React tutorial I\'ve seen this year. Subscribed!',
+      likes: 156,
+      time: '3 hours ago',
+      replies: 5,
+    },
+  ];
+
+  const recommendations = [
+    {
+      id: 2,
+      thumbnail: 'https://images.unsplash.com/photo-1635661988046-306631057df3?w=400',
+      title: '10 Easy & Delicious Recipes for Busy Weeknights',
+      channel: 'FoodieLife',
+      views: '856K',
+      uploadTime: '1 week ago',
+      duration: '12:18',
+    },
+    {
+      id: 3,
+      thumbnail: 'https://images.unsplash.com/photo-1584827386916-b5351d3ba34b?w=400',
+      title: 'Full Body Workout - No Equipment Needed',
+      channel: 'FitnessPro',
+      views: '2.3M',
+      uploadTime: '3 days ago',
+      duration: '22:35',
+    },
+    {
+      id: 4,
+      thumbnail: 'https://images.unsplash.com/photo-1667871322521-2943eb5cb5ac?w=400',
+      title: 'Epic Mountain Adventure',
+      channel: 'TravelVlog',
+      views: '3.5M',
+      uploadTime: '5 days ago',
+      duration: '18:24',
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+      <div className="max-w-[1800px] mx-auto px-4 py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Main Video Section */}
+          <div className="lg:col-span-2">
+            {/* Video Player */}
+            <div className="bg-black rounded-xl overflow-hidden aspect-video mb-4">
+              <img 
+                src={video.thumbnail}
+                alt={video.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* Video Title */}
+            <h1 className="text-xl font-bold mb-3">{video.title}</h1>
+
+            {/* Video Info Bar */}
+            <div className="flex items-center justify-between mb-4 pb-4 border-b border-gray-200 dark:border-gray-800">
+              <div className="flex items-center gap-3">
+                <img 
+                  src={video.channelAvatar}
+                  alt={video.channel}
+                  className="w-10 h-10 rounded-full"
+                />
+                <div>
+                  <p className="font-semibold">{video.channel}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{video.subscribers} subscribers</p>
+                </div>
+                <button 
+                  onClick={() => setIsSubscribed(!isSubscribed)}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full font-medium transition-colors ml-2 ${
+                    isSubscribed 
+                      ? 'bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700' 
+                      : 'bg-black dark:bg-white text-white dark:text-black hover:bg-gray-800 dark:hover:bg-gray-100'
+                  }`}
+                >
+                  <Bell className={`w-4 h-4 ${isSubscribed ? 'fill-current' : ''}`} />
+                  {isSubscribed ? 'Subscribed' : 'Subscribe'}
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <div className="flex items-center bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
+                  <button 
+                    onClick={() => {
+                      setLiked(!liked);
+                      if (disliked) setDisliked(false);
+                    }}
+                    className={`flex items-center gap-2 px-4 py-2 hover:bg-gray-300 dark:hover:bg-gray-700 ${
+                      liked ? 'text-blue-600' : ''
+                    }`}
+                  >
+                    <ThumbsUp className={`w-5 h-5 ${liked ? 'fill-current' : ''}`} />
+                    <span className="font-medium">{video.likes}</span>
+                  </button>
+                  <div className="w-px h-6 bg-gray-300 dark:bg-gray-700"></div>
+                  <button 
+                    onClick={() => {
+                      setDisliked(!disliked);
+                      if (liked) setLiked(false);
+                    }}
+                    className={`px-4 py-2 hover:bg-gray-300 dark:hover:bg-gray-700 ${
+                      disliked ? 'text-blue-600' : ''
+                    }`}
+                  >
+                    <ThumbsDown className={`w-5 h-5 ${disliked ? 'fill-current' : ''}`} />
+                  </button>
+                </div>
+
+                <button className="flex items-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-800 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700">
+                  <Share2 className="w-5 h-5" />
+                  <span className="font-medium">Share</span>
+                </button>
+
+                <button className="flex items-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-800 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700">
+                  <Download className="w-5 h-5" />
+                  <span className="font-medium">Download</span>
+                </button>
+
+                <button className="flex items-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-800 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700">
+                  <Scissors className="w-5 h-5" />
+                  <span className="font-medium">Clip</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Description */}
+            <div className="bg-gray-100 dark:bg-gray-900 rounded-xl p-4 mb-6">
+              <div className="flex items-center gap-4 text-sm font-semibold mb-2">
+                <div className="flex items-center gap-2">
+                  <Eye className="w-4 h-4" />
+                  <span>{video.views} views</span>
+                </div>
+                <span>{video.uploadDate}</span>
+              </div>
+              <p className={`whitespace-pre-wrap ${showFullDescription ? '' : 'line-clamp-2'}`}>
+                {video.description}
+              </p>
+              <button 
+                onClick={() => setShowFullDescription(!showFullDescription)}
+                className="flex items-center gap-1 font-semibold mt-2 hover:text-gray-600"
+              >
+                {showFullDescription ? 'Show less' : 'Show more'}
+                <ChevronDown className={`w-4 h-4 transition-transform ${showFullDescription ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+
+            {/* Comments Section */}
+            <div>
+              <h3 className="text-lg font-bold mb-4">{comments.length} Comments</h3>
+              
+              {/* Comment Input */}
+              <div className="flex gap-3 mb-6">
+                <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+                  JD
+                </div>
+                <div className="flex-1">
+                  <input 
+                    type="text"
+                    placeholder="Add a comment..."
+                    className="w-full bg-transparent border-b-2 border-gray-300 dark:border-gray-700 focus:border-blue-500 outline-none pb-2"
+                  />
+                </div>
+              </div>
+
+              {/* Comments List */}
+              <div className="space-y-6">
+                {comments.map(comment => (
+                  <div key={comment.id} className="flex gap-3">
+                    <img 
+                      src={comment.avatar}
+                      alt={comment.author}
+                      className="w-10 h-10 rounded-full flex-shrink-0"
+                    />
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="font-semibold">{comment.author}</span>
+                        <span className="text-sm text-gray-600 dark:text-gray-400">{comment.time}</span>
+                      </div>
+                      <p className="mb-2">{comment.text}</p>
+                      <div className="flex items-center gap-4 text-sm">
+                        <button className="flex items-center gap-1 hover:text-blue-600">
+                          <ThumbsUp className="w-4 h-4" />
+                          <span>{comment.likes}</span>
+                        </button>
+                        <button className="hover:text-blue-600">
+                          <ThumbsDown className="w-4 h-4" />
+                        </button>
+                        <button className="hover:text-blue-600 font-medium">Reply</button>
+                        {comment.replies > 0 && (
+                          <button className="flex items-center gap-1 text-blue-600 font-medium">
+                            <ChevronDown className="w-4 h-4" />
+                            {comment.replies} replies
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Recommendations Sidebar */}
+          <div className="space-y-3">
+            {recommendations.map(rec => (
+              <div key={rec.id} className="flex gap-3 cursor-pointer group">
+                <div className="relative w-40 h-24 rounded-lg overflow-hidden bg-gray-200 dark:bg-gray-800 flex-shrink-0">
+                  <img 
+                    src={rec.thumbnail}
+                    alt={rec.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                  />
+                  <span className="absolute bottom-1 right-1 bg-black/80 text-white text-xs px-1.5 py-0.5 rounded">
+                    {rec.duration}
+                  </span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h4 className="font-semibold line-clamp-2 mb-1 group-hover:text-blue-600">
+                    {rec.title}
+                  </h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{rec.channel}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    {rec.views} views • {rec.uploadTime}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

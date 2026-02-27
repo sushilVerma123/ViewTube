@@ -1,0 +1,185 @@
+import { BarChart3, Eye, Clock, DollarSign, TrendingUp, Users, Video, Flame } from 'lucide-react';
+
+export function StudioPage() {
+  const stats = [
+    { label: 'Total Views', value: '12.5M', change: '+15.3%', icon: Eye, color: 'blue' },
+    { label: 'Watch Time', value: '45.2K hrs', change: '+8.7%', icon: Clock, color: 'green' },
+    { label: 'Subscribers', value: '2.5M', change: '+12.1%', icon: Users, color: 'purple' },
+    { label: 'Revenue', value: '$15,432', change: '+22.5%', icon: DollarSign, color: 'yellow' },
+  ];
+
+  const recentVideos = [
+    {
+      id: 1,
+      title: 'Building Modern Web Applications',
+      thumbnail: 'https://images.unsplash.com/photo-1658124974726-d96bc44783cf?w=400',
+      views: '1.2M',
+      likes: '45K',
+      comments: '2.3K',
+      uploadDate: '2 days ago',
+    },
+    {
+      id: 2,
+      title: 'Advanced TypeScript Patterns',
+      thumbnail: 'https://images.unsplash.com/photo-1721468184185-214871ec4411?w=400',
+      views: '856K',
+      likes: '32K',
+      comments: '1.8K',
+      uploadDate: '1 week ago',
+    },
+    {
+      id: 3,
+      title: 'React Performance Optimization',
+      thumbnail: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400',
+      views: '623K',
+      likes: '28K',
+      comments: '1.2K',
+      uploadDate: '2 weeks ago',
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 py-8">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="text-3xl font-bold">Creator Studio</h1>
+          <button className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">
+            Create Content
+          </button>
+        </div>
+
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          {stats.map((stat, index) => (
+            <div key={index} className="bg-white dark:bg-gray-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800">
+              <div className="flex items-center justify-between mb-3">
+                <div className={`p-3 rounded-lg bg-${stat.color}-100 dark:bg-${stat.color}-900/20`}>
+                  <stat.icon className={`w-6 h-6 text-${stat.color}-600`} />
+                </div>
+                <span className={`text-sm font-semibold ${stat.change.startsWith('+') ? 'text-green-600' : 'text-red-600'}`}>
+                  {stat.change}
+                </span>
+              </div>
+              <p className="text-2xl font-bold mb-1">{stat.value}</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Charts Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          {/* Views Chart */}
+          <div className="bg-white dark:bg-gray-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-bold">Views Analytics</h3>
+              <select className="px-3 py-1 border border-gray-300 dark:border-gray-700 rounded-lg text-sm bg-transparent">
+                <option>Last 7 days</option>
+                <option>Last 30 days</option>
+                <option>Last 90 days</option>
+              </select>
+            </div>
+            <div className="h-64 flex items-end justify-between gap-2">
+              {[65, 45, 78, 52, 88, 72, 95].map((height, index) => (
+                <div key={index} className="flex-1 flex flex-col items-center gap-2">
+                  <div className="w-full bg-blue-500 rounded-t-lg transition-all hover:bg-blue-600" style={{ height: `${height}%` }}></div>
+                  <span className="text-xs text-gray-600 dark:text-gray-400">
+                    {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][index]}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Revenue Chart */}
+          <div className="bg-white dark:bg-gray-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-bold">Revenue Growth</h3>
+              <select className="px-3 py-1 border border-gray-300 dark:border-gray-700 rounded-lg text-sm bg-transparent">
+                <option>Last 7 days</option>
+                <option>Last 30 days</option>
+                <option>Last 90 days</option>
+              </select>
+            </div>
+            <div className="h-64 flex items-end justify-between gap-2">
+              {[55, 68, 72, 65, 78, 85, 92].map((height, index) => (
+                <div key={index} className="flex-1 flex flex-col items-center gap-2">
+                  <div className="w-full bg-gradient-to-t from-yellow-500 to-yellow-400 rounded-t-lg transition-all hover:from-yellow-600 hover:to-yellow-500" style={{ height: `${height}%` }}></div>
+                  <span className="text-xs text-gray-600 dark:text-gray-400">
+                    {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][index]}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Recent Videos */}
+        <div className="bg-white dark:bg-gray-900 rounded-xl p-6 border border-gray-200 dark:border-gray-800">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-lg font-bold">Recent Videos</h3>
+            <button className="text-blue-600 hover:text-blue-700 font-medium">View All</button>
+          </div>
+          
+          <div className="space-y-4">
+            {recentVideos.map((video) => (
+              <div key={video.id} className="flex gap-4 p-4 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                <img 
+                  src={video.thumbnail}
+                  alt={video.title}
+                  className="w-40 h-24 rounded-lg object-cover"
+                />
+                <div className="flex-1">
+                  <h4 className="font-semibold mb-2">{video.title}</h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{video.uploadDate}</p>
+                  <div className="flex items-center gap-6 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Eye className="w-4 h-4" />
+                      <span>{video.views} views</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <TrendingUp className="w-4 h-4" />
+                      <span>{video.likes} likes</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <BarChart3 className="w-4 h-4" />
+                      <span>{video.comments} comments</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <button className="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm font-medium">
+                    Edit
+                  </button>
+                  <button className="px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-sm font-medium">
+                    Analytics
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Quick Actions */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <div className="bg-gradient-to-br from-red-500 to-red-600 rounded-xl p-6 text-white cursor-pointer hover:from-red-600 hover:to-red-700 transition-all">
+            <Video className="w-8 h-8 mb-3" />
+            <h3 className="font-bold mb-2">Upload Video</h3>
+            <p className="text-sm opacity-90">Share your content with the world</p>
+          </div>
+
+          <div className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white cursor-pointer hover:from-purple-600 hover:to-purple-700 transition-all">
+            <Flame className="w-8 h-8 mb-3" />
+            <h3 className="font-bold mb-2">Create Short</h3>
+            <p className="text-sm opacity-90">Make a quick vertical video</p>
+          </div>
+
+          <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white cursor-pointer hover:from-blue-600 hover:to-blue-700 transition-all">
+            <BarChart3 className="w-8 h-8 mb-3" />
+            <h3 className="font-bold mb-2">View Analytics</h3>
+            <p className="text-sm opacity-90">Deep dive into your metrics</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

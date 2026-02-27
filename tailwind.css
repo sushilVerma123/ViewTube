@@ -1,0 +1,245 @@
+import { Heart, MessageCircle, Share2, UserPlus, Music, MoreVertical, ChevronUp, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+
+interface ShortVideo {
+  id: number;
+  videoUrl: string;
+  thumbnail: string;
+  creator: string;
+  creatorAvatar: string;
+  caption: string;
+  likes: string;
+  comments: string;
+  shares: string;
+  music: string;
+}
+
+export function ShortsPage() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [likedVideos, setLikedVideos] = useState<Set<number>>(new Set());
+  const [followedCreators, setFollowedCreators] = useState<Set<string>>(new Set());
+
+  const shorts: ShortVideo[] = [
+    {
+      id: 1,
+      videoUrl: '',
+      thumbnail: 'https://images.unsplash.com/photo-1635661988046-306631057df3?w=600',
+      creator: 'FoodieLife',
+      creatorAvatar: 'https://images.unsplash.com/photo-1635661988046-306631057df3?w=100',
+      caption: 'Quick 5-minute pasta recipe 🍝✨ Perfect for busy weeknights! #cooking #recipe',
+      likes: '234K',
+      comments: '1.2K',
+      shares: '456',
+      music: 'Original Audio - FoodieLife',
+    },
+    {
+      id: 2,
+      videoUrl: '',
+      thumbnail: 'https://images.unsplash.com/photo-1584827386916-b5351d3ba34b?w=600',
+      creator: 'FitnessPro',
+      creatorAvatar: 'https://images.unsplash.com/photo-1584827386916-b5351d3ba34b?w=100',
+      caption: '30-second ab workout challenge 💪 Can you keep up? #fitness #workout',
+      likes: '567K',
+      comments: '3.4K',
+      shares: '891',
+      music: 'Workout Mix - DJ Beats',
+    },
+    {
+      id: 3,
+      videoUrl: '',
+      thumbnail: 'https://images.unsplash.com/photo-1667871322521-2943eb5cb5ac?w=600',
+      creator: 'TravelVlog',
+      creatorAvatar: 'https://images.unsplash.com/photo-1667871322521-2943eb5cb5ac?w=100',
+      caption: 'Hidden gem in the Swiss Alps 🏔️ This view is unreal! #travel #nature',
+      likes: '1.2M',
+      comments: '5.6K',
+      shares: '2.3K',
+      music: 'Adventure Awaits - Indie Track',
+    },
+    {
+      id: 4,
+      videoUrl: '',
+      thumbnail: 'https://images.unsplash.com/photo-1712898281217-d9a6905516f4?w=600',
+      creator: 'FashionForward',
+      creatorAvatar: 'https://images.unsplash.com/photo-1712898281217-d9a6905516f4?w=100',
+      caption: 'Spring outfit transformation ✨ Which look do you prefer? #fashion #style',
+      likes: '432K',
+      comments: '2.1K',
+      shares: '678',
+      music: 'Trendy Vibes - Pop Mix',
+    },
+  ];
+
+  const currentVideo = shorts[currentIndex];
+
+  const handleLike = () => {
+    setLikedVideos(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(currentVideo.id)) {
+        newSet.delete(currentVideo.id);
+      } else {
+        newSet.add(currentVideo.id);
+      }
+      return newSet;
+    });
+  };
+
+  const handleFollow = () => {
+    setFollowedCreators(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(currentVideo.creator)) {
+        newSet.delete(currentVideo.creator);
+      } else {
+        newSet.add(currentVideo.creator);
+      }
+      return newSet;
+    });
+  };
+
+  const goToNext = () => {
+    if (currentIndex < shorts.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+    }
+  };
+
+  const goToPrevious = () => {
+    if (currentIndex > 0) {
+      setCurrentIndex(currentIndex - 1);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black overflow-hidden">
+      <div className="relative w-full h-full flex items-center justify-center">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentVideo.id}
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -50 }}
+            transition={{ duration: 0.3 }}
+            className="relative w-full max-w-md h-full bg-black"
+          >
+            {/* Video/Thumbnail */}
+            <div className="absolute inset-0">
+              <img 
+                src={currentVideo.thumbnail}
+                alt={currentVideo.caption}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* Creator Info & Caption */}
+            <div className="absolute bottom-0 left-0 right-16 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
+              <div className="flex items-center gap-3 mb-3">
+                <img 
+                  src={currentVideo.creatorAvatar}
+                  alt={currentVideo.creator}
+                  className="w-10 h-10 rounded-full border-2 border-white"
+                />
+                <div className="flex-1">
+                  <p className="text-white font-semibold">{currentVideo.creator}</p>
+                  <button 
+                    onClick={handleFollow}
+                    className={`text-sm px-4 py-1 rounded-full mt-1 ${
+                      followedCreators.has(currentVideo.creator)
+                        ? 'bg-gray-600 text-white'
+                        : 'bg-white text-black'
+                    }`}
+                  >
+                    {followedCreators.has(currentVideo.creator) ? 'Following' : 'Follow'}
+                  </button>
+                </div>
+              </div>
+
+              <p className="text-white text-sm mb-2">{currentVideo.caption}</p>
+              
+              <div className="flex items-center gap-2 text-white text-xs">
+                <Music className="w-4 h-4" />
+                <span className="truncate">{currentVideo.music}</span>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="absolute right-4 bottom-20 flex flex-col gap-6">
+              <div className="flex flex-col items-center">
+                <button 
+                  onClick={handleLike}
+                  className="p-3 rounded-full bg-black/40 backdrop-blur-sm hover:bg-black/60 transition-colors"
+                >
+                  <Heart 
+                    className={`w-7 h-7 ${
+                      likedVideos.has(currentVideo.id) 
+                        ? 'text-red-500 fill-red-500' 
+                        : 'text-white'
+                    }`}
+                  />
+                </button>
+                <span className="text-white text-xs mt-1">{currentVideo.likes}</span>
+              </div>
+
+              <div className="flex flex-col items-center">
+                <button className="p-3 rounded-full bg-black/40 backdrop-blur-sm hover:bg-black/60 transition-colors">
+                  <MessageCircle className="w-7 h-7 text-white" />
+                </button>
+                <span className="text-white text-xs mt-1">{currentVideo.comments}</span>
+              </div>
+
+              <div className="flex flex-col items-center">
+                <button className="p-3 rounded-full bg-black/40 backdrop-blur-sm hover:bg-black/60 transition-colors">
+                  <Share2 className="w-7 h-7 text-white" />
+                </button>
+                <span className="text-white text-xs mt-1">{currentVideo.shares}</span>
+              </div>
+
+              <div className="flex flex-col items-center">
+                <button className="p-3 rounded-full bg-black/40 backdrop-blur-sm hover:bg-black/60 transition-colors">
+                  <MoreVertical className="w-7 h-7 text-white" />
+                </button>
+              </div>
+            </div>
+
+            {/* Navigation Arrows */}
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 flex flex-col gap-4">
+              <button
+                onClick={goToPrevious}
+                disabled={currentIndex === 0}
+                className={`p-2 rounded-full ${
+                  currentIndex === 0 
+                    ? 'bg-gray-800/40 text-gray-500 cursor-not-allowed' 
+                    : 'bg-black/40 text-white hover:bg-black/60'
+                } backdrop-blur-sm transition-colors`}
+              >
+                <ChevronUp className="w-6 h-6" />
+              </button>
+              <button
+                onClick={goToNext}
+                disabled={currentIndex === shorts.length - 1}
+                className={`p-2 rounded-full ${
+                  currentIndex === shorts.length - 1
+                    ? 'bg-gray-800/40 text-gray-500 cursor-not-allowed' 
+                    : 'bg-black/40 text-white hover:bg-black/60'
+                } backdrop-blur-sm transition-colors`}
+              >
+                <ChevronDown className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Progress Indicator */}
+            <div className="absolute top-4 left-4 right-4 flex gap-1">
+              {shorts.map((_, index) => (
+                <div 
+                  key={index}
+                  className={`h-0.5 flex-1 rounded-full ${
+                    index === currentIndex ? 'bg-white' : 'bg-white/30'
+                  }`}
+                />
+              ))}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,201 @@
+import { Upload, Image, Film, FileText, Tag, Globe, Lock, Eye } from 'lucide-react';
+import { useState } from 'react';
+
+export function UploadPage() {
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [isUploading, setIsUploading] = useState(false);
+
+  const handleFileUpload = () => {
+    setIsUploading(true);
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += 10;
+      setUploadProgress(progress);
+      if (progress >= 100) {
+        clearInterval(interval);
+        setIsUploading(false);
+      }
+    }, 200);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 py-8">
+      <div className="max-w-5xl mx-auto px-4">
+        <h1 className="text-3xl font-bold mb-8">Upload Video</h1>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Upload Area */}
+          <div className="lg:col-span-2 space-y-6">
+            {/* File Upload */}
+            <div className="bg-white dark:bg-gray-900 rounded-xl p-6 border-2 border-dashed border-gray-300 dark:border-gray-700">
+              <div className="text-center py-12">
+                <div className="inline-flex items-center justify-center w-20 h-20 bg-gray-100 dark:bg-gray-800 rounded-full mb-4">
+                  <Upload className="w-10 h-10 text-gray-600 dark:text-gray-400" />
+                </div>
+                <h3 className="text-lg font-semibold mb-2">Drag and drop video files to upload</h3>
+                <p className="text-gray-600 dark:text-gray-400 mb-4">Your videos will be private until you publish them.</p>
+                <button 
+                  onClick={handleFileUpload}
+                  className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+                >
+                  SELECT FILES
+                </button>
+              </div>
+
+              {isUploading && (
+                <div className="mt-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-sm font-medium">Uploading...</span>
+                    <span className="text-sm font-medium">{uploadProgress}%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                    <div 
+                      className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                      style={{ width: `${uploadProgress}%` }}
+                    ></div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Video Details */}
+            <div className="bg-white dark:bg-gray-900 rounded-xl p-6">
+              <h3 className="text-lg font-semibold mb-4">Details</h3>
+
+              <div className="space-y-4">
+                {/* Title */}
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    Title <span className="text-red-500">*</span>
+                  </label>
+                  <input 
+                    type="text"
+                    placeholder="Add a title that describes your video"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-transparent focus:ring-2 focus:ring-blue-500 outline-none"
+                  />
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">0 / 100</p>
+                </div>
+
+                {/* Description */}
+                <div>
+                  <label className="block text-sm font-medium mb-2">Description</label>
+                  <textarea 
+                    rows={5}
+                    placeholder="Tell viewers about your video"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-transparent focus:ring-2 focus:ring-blue-500 outline-none resize-none"
+                  ></textarea>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">0 / 5000</p>
+                </div>
+
+                {/* Tags */}
+                <div>
+                  <label className="block text-sm font-medium mb-2 flex items-center gap-2">
+                    <Tag className="w-4 h-4" />
+                    Tags
+                  </label>
+                  <input 
+                    type="text"
+                    placeholder="Add tags separated by commas"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-transparent focus:ring-2 focus:ring-blue-500 outline-none"
+                  />
+                </div>
+
+                {/* Category */}
+                <div>
+                  <label className="block text-sm font-medium mb-2">Category</label>
+                  <select className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg bg-transparent focus:ring-2 focus:ring-blue-500 outline-none">
+                    <option value="">Select a category</option>
+                    <option value="tech">Technology</option>
+                    <option value="food">Food & Cooking</option>
+                    <option value="fitness">Fitness</option>
+                    <option value="travel">Travel</option>
+                    <option value="music">Music</option>
+                    <option value="gaming">Gaming</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="education">Education</option>
+                    <option value="entertainment">Entertainment</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* Visibility */}
+            <div className="bg-white dark:bg-gray-900 rounded-xl p-6">
+              <h3 className="text-lg font-semibold mb-4">Visibility</h3>
+              <div className="space-y-3">
+                <label className="flex items-start gap-3 p-3 border border-gray-300 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800">
+                  <input type="radio" name="visibility" value="public" defaultChecked className="mt-1" />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 font-medium mb-1">
+                      <Globe className="w-4 h-4" />
+                      Public
+                    </div>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Everyone can watch your video</p>
+                  </div>
+                </label>
+
+                <label className="flex items-start gap-3 p-3 border border-gray-300 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800">
+                  <input type="radio" name="visibility" value="unlisted" className="mt-1" />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 font-medium mb-1">
+                      <Eye className="w-4 h-4" />
+                      Unlisted
+                    </div>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Anyone with the link can watch</p>
+                  </div>
+                </label>
+
+                <label className="flex items-start gap-3 p-3 border border-gray-300 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800">
+                  <input type="radio" name="visibility" value="private" className="mt-1" />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 font-medium mb-1">
+                      <Lock className="w-4 h-4" />
+                      Private
+                    </div>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Only you can watch your video</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          {/* Thumbnail & Actions */}
+          <div className="space-y-6">
+            {/* Thumbnail */}
+            <div className="bg-white dark:bg-gray-900 rounded-xl p-6">
+              <h3 className="text-lg font-semibold mb-4">Thumbnail</h3>
+              <div className="aspect-video bg-gray-100 dark:bg-gray-800 rounded-lg mb-4 flex items-center justify-center">
+                <Image className="w-12 h-12 text-gray-400" />
+              </div>
+              <button className="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 font-medium">
+                Upload Thumbnail
+              </button>
+            </div>
+
+            {/* AI Editor Suggestion */}
+            <div className="bg-gradient-to-br from-purple-500 to-blue-600 rounded-xl p-6 text-white">
+              <div className="flex items-center gap-2 mb-3">
+                <Film className="w-6 h-6" />
+                <h3 className="font-bold">AI Video Editor</h3>
+              </div>
+              <p className="text-sm mb-4">Enhance your video with AI-powered editing tools before publishing!</p>
+              <button className="w-full px-4 py-2 bg-white text-purple-600 rounded-lg hover:bg-gray-100 font-medium">
+                Try AI Editor
+              </button>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="space-y-3">
+              <button className="w-full px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">
+                Publish
+              </button>
+              <button className="w-full px-4 py-3 border border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 font-medium">
+                Save as Draft
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
